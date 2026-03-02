@@ -1,0 +1,116 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0b132b, #111827);
+  color: #eaeaea;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* FUNDO MINIMALISTA */
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.shape {
+  position: absolute;
+  opacity: 0.08;
+}
+
+.shape.circle {
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+}
+
+.shape.square {
+  border: 1px solid #ffffff;
+}
+
+.shape.line {
+  height: 1px;
+  background: #ffffff;
+}
+
+/* TÍTULO */
+h1 {
+  margin: 24px 0;
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+/* TABULEIRO */
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  width: 90%;
+  max-width: 420px;
+}
+
+/* CARTAS */
+.card {
+  background: #111827;
+  border-radius: 12px;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+}
+
+.card.flip {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* FRENTE */
+.card-front {
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card-front span {
+  font-size: 38px;
+  color: #2f3e6f;
+}
+
+/* VERSO */
+.card-back {
+  background: #0b132b;
+  transform: rotateY(180deg);
+}
+
+.card-back span {
+  font-size: 48px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  .game-board {
+    gap: 10px;
+  }
+}
